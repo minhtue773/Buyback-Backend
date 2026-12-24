@@ -330,8 +330,7 @@ ghi đè.
 ## Task 13 --- Xây dựng API Resources, Requests và Controllers
 
 **Yêu cầu Codex** Tạo API theo convention hiện tại, tối thiểu gồm: - API
-lấy user hiện tại. - Danh mục thiết bị/phiên bản/tình trạng từ PKD thông
-qua Laravel. - Lấy giá tham khảo từ PKD thông qua Laravel. - Danh sách
+lấy user hiện tại. - Danh sách
 đơn có filter, search, pagination. - Chi tiết đơn. - Tạo đơn. - Cập nhật
 thông tin được phép. - Báo giá khách. - Cập nhật phản hồi khách. -
 Chuyển trạng thái/hủy/hoàn tất. - Xem lịch sử giá hỗ trợ và lịch sử

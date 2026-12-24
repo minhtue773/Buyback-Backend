@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Models\User;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Hash;
@@ -45,6 +46,10 @@ class LoginRequest extends FormRequest
             throw ValidationException::withMessages([
                 'email' => ['Thông tin đăng nhập không chính xác.'],
             ]);
+        }
+
+        if (! $user->is_active) {
+            throw new AuthorizationException('Tài khoản đã bị vô hiệu hóa.');
         }
 
         return $user;

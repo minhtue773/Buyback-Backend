@@ -2,6 +2,7 @@
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 
 uses(RefreshDatabase::class);
 
@@ -48,6 +49,9 @@ it('revokes the current token when the user logs out', function () {
     $token = $user->createToken('test')->plainTextToken;
 
     $this->withToken($token)->postJson('/api/auth/logout')->assertOk();
+
+    $this->assertDatabaseCount('personal_access_tokens', 0);
+    Auth::forgetGuards();
 
     $this->withToken($token)->getJson('/api/auth/me')->assertUnauthorized();
 });

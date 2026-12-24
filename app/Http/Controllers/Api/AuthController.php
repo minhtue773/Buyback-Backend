@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
+use App\Http\Resources\UserResource;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -12,20 +13,23 @@ class AuthController extends Controller
     public function login(LoginRequest $request): JsonResponse
     {
         $user = $request->authenticate();
+        $user->load('role.permissions');
         $token = $user->createToken($request->input('device_name', 'mtbuyback-web'));
 
         return response()->json([
             'data' => [
                 'access_token' => $token->plainTextToken,
                 'token_type' => 'Bearer',
-                'user' => $user,
+                'user' => UserResource::make($user),
             ],
         ]);
     }
 
     public function me(Request $request): JsonResponse
     {
-        return response()->json(['data' => ['user' => $request->user()]]);
+        $user = $request->user()->load('role.permissions');
+
+        return response()->json(['data' => ['user' => UserResource::make($user)]]);
     }
 
     public function logout(Request $request): JsonResponse
