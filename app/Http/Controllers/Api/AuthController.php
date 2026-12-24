@@ -13,7 +13,7 @@ class AuthController extends Controller
     public function login(LoginRequest $request): JsonResponse
     {
         $user = $request->authenticate();
-        $user->load('role.permissions');
+        $user->load(['role.permissions', 'telegramAccount']);
         $token = $user->createToken($request->input('device_name', 'mtbuyback-web'));
 
         return response()->json([
@@ -27,7 +27,7 @@ class AuthController extends Controller
 
     public function me(Request $request): JsonResponse
     {
-        $user = $request->user()->load('role.permissions');
+        $user = $request->user()->load(['role.permissions', 'telegramAccount']);
 
         return response()->json(['data' => ['user' => UserResource::make($user)]]);
     }

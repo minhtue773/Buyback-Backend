@@ -26,6 +26,7 @@ class EmployeeResource extends JsonResource
             ] : null),
             'telegram' => $this->whenLoaded('telegramAccount', fn () => [
                 'linked' => (bool) ($this->telegramAccount?->is_verified && $this->telegramAccount?->linked_at),
+                'pending' => (bool) ($this->telegramAccount && ! $this->telegramAccount->is_verified),
                 'username' => $this->telegramAccount?->is_verified ? $this->telegramAccount->username : null,
                 'linked_at' => $this->telegramAccount?->is_verified ? $this->telegramAccount->linked_at?->toISOString() : null,
             ]),

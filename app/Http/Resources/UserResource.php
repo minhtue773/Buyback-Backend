@@ -23,6 +23,12 @@ class UserResource extends JsonResource
             'permissions' => $role && $role->relationLoaded('permissions')
                 ? $role->permissions->pluck('name')->values()
                 : [],
+            'telegram' => $this->whenLoaded('telegramAccount', fn () => [
+                'linked' => (bool) ($this->telegramAccount?->is_verified && $this->telegramAccount?->linked_at),
+                'pending' => (bool) ($this->telegramAccount && ! $this->telegramAccount->is_verified),
+                'username' => $this->telegramAccount?->username,
+                'linked_at' => $this->telegramAccount?->is_verified ? $this->telegramAccount->linked_at?->toISOString() : null,
+            ]),
         ];
     }
 }
