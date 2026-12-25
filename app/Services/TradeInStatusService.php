@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Enums\CustomerResponse;
 use App\Enums\TradeInOrderStatus;
+use App\Events\TradeInOrderChanged;
 use App\Models\TradeInOrder;
 use App\Models\TradeInStatusLog;
 use App\Models\User;
@@ -47,6 +48,7 @@ class TradeInStatusService
             }
 
             $this->transitionTo($actor, $lockedOrder, TradeInOrderStatus::PriceSupported, 'Đã hỗ trợ giá');
+            event(new TradeInOrderChanged($lockedOrder->id));
 
             return $lockedOrder->refresh();
         });
@@ -75,6 +77,7 @@ class TradeInStatusService
                 'status' => $lockedOrder->status->value,
                 'customer_quoted_at' => $lockedOrder->customer_quoted_at?->toISOString(),
             ]);
+            event(new TradeInOrderChanged($lockedOrder->id));
 
             return $lockedOrder->refresh();
         });
@@ -121,6 +124,7 @@ class TradeInStatusService
                 'response' => $response->value,
                 'status' => $lockedOrder->status->value,
             ]);
+            event(new TradeInOrderChanged($lockedOrder->id));
 
             return $lockedOrder->refresh();
         });
@@ -144,6 +148,7 @@ class TradeInStatusService
                 'status' => $lockedOrder->status->value,
                 'reason_recorded' => true,
             ]);
+            event(new TradeInOrderChanged($lockedOrder->id));
 
             return $lockedOrder->refresh();
         });
@@ -178,6 +183,7 @@ class TradeInStatusService
                 'status' => $lockedOrder->status->value,
                 'final_price' => $lockedOrder->final_price,
             ]);
+            event(new TradeInOrderChanged($lockedOrder->id));
 
             return $lockedOrder->refresh();
         });

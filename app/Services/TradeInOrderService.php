@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\TradeInOrderStatus;
+use App\Events\TradeInOrderChanged;
 use App\Events\TradeInOrderCreated;
 use App\Exceptions\IdempotencyKeyConflictException;
 use App\Exceptions\InvalidPkdDeviceSelectionException;
@@ -162,6 +163,7 @@ class TradeInOrderService
         }
 
         event(new TradeInOrderCreated($order->id));
+        event(new TradeInOrderChanged($order->id));
 
         return $order;
     }

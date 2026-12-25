@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Events\TradeInOrderChanged;
 use App\Models\TradeInOrder;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -25,6 +26,7 @@ class TradeInOrderUpdateService
             $this->auditLogger->record($actor, $lockedOrder, 'trade_in.updated', null, [
                 'changed_fields' => $changedFields,
             ]);
+            event(new TradeInOrderChanged($lockedOrder->id));
 
             return $lockedOrder->refresh();
         });
